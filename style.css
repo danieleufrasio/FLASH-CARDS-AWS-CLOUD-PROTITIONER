@@ -1,0 +1,87 @@
+/* style.css */
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Área principal ocupa a tela quase toda */
+main {
+  flex: 1 0 auto;
+}
+
+/* Card centralizado em mobile */
+#app-root .row {
+  justify-content: center;
+}
+
+/* FLASHCARDS – efeito flip 3D */
+.flashcard-scene {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 1.5rem auto;
+  perspective: 1000px;
+}
+
+.flashcard {
+  width: 100%;
+  height: 260px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  cursor: pointer;
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.flashcard-front {
+  background: radial-gradient(circle at top left, #ffb703, #fb8500);
+  color: #1d1d1d;
+}
+
+.flashcard-back {
+  background: radial-gradient(circle at top left, #219ebc, #023047);
+  color: #f8f9fa;
+  transform: rotateY(180deg);
+}
+
+/* Navegação de flashcards */
+.flashcard-controls .btn {
+  min-width: 120px;
+}
+
+/* QUIZ */
+.quiz-card {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.progress-bar {
+  font-weight: 600;
+}
+
+/* Responsivo */
+@media (max-width: 576px) {
+  .flashcard {
+    height: 230px;
+  }
+}
